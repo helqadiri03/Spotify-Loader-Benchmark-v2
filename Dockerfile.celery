@@ -1,0 +1,15 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Copy requirements first
+COPY requirements.txt .
+
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy only the necessary python files
+COPY tasks.py .
+
+# Start the worker
+CMD ["celery", "-A", "tasks", "worker", "--loglevel=info", "--concurrency=2"]

@@ -1,0 +1,5 @@
+celery==5.3.6
+redis==5.0.1
+psycopg2-binary==2.9.9
+kafka-python==2.0.2
+pandas==2.1.4
